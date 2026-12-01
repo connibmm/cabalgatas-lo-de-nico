@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Despertar del bosque | Lo de Nico</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header>
+      <picture>
+        <img id="logo" src="../img/logo.webp" alt="Logo Lo de Nico" />
+      </picture>
+      <nav class="navbar">
+        <input type="checkbox" id="toggle-menu" />
+        <label
+          for="toggle-menu"
+          class="menu-icon"
+          aria-label="Abrir o cerrar menú"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 5h16" />
+            <path d="M4 12h16" />
+            <path d="M4 19h16" />
+          </svg>
+        </label>
+        <ul class="navbar-list">
+          <li><a href="../index.html#inicio">Inicio</a></li>
+          <li><a href="../nosotros.html">Nosotros</a></li>
+          <li><a href="../index.html#cabalgatas">Cabalgatas</a></li>
+          <li><a href="../contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section class="cabalgata-detalle">
+        <h1>Despertar del bosque</h1>
+        <div class="cabalgata-contenido">
+          <div class="cabalgata-galeria">
+            <div class="carrusel">
+              <div class="carrusel-track">
+                <img src="../img/despertar.jpeg" alt="Foto 1" />
+                <img src="../img/despertar2.jpeg" alt="Foto 2" />
+                <img src="../img/despertar3.jpeg" alt="Foto 3" />
+                <img src="../img/despertar4.jpeg" alt="Foto 4" />
+              </div>
+              <button
+                class="carrusel-flecha anterior"
+                type="button"
+                aria-label="Foto anterior"
+              >
+                &#10094;
+              </button>
+              <button
+                class="carrusel-flecha siguiente"
+                type="button"
+                aria-label="Foto siguiente"
+              >
+                &#10095;
+              </button>
+            </div>
+            <div class="carrusel-miniaturas">
+              <img
+                src="../img/despertar.jpeg"
+                alt="Foto 1"
+                class="miniatura activa"
+              />
+              <img
+                src="../img/despertar2.jpeg"
+                alt="Foto 2"
+                class="miniatura"
+              />
+              <img
+                src="../img/despertar3.jpeg"
+                alt="Foto 3"
+                class="miniatura"
+              />
+              <img
+                src="../img/despertar4.jpeg"
+                alt="Foto 4"
+                class="miniatura"
+              />
+            </div>
+          </div>
+          <div class="cabalgata-info">
+            <h2>Una experiencia para conectar con la naturaleza</h2>
+            <p>
+              Descubrí la magia de Mar Azul desde una perspectiva diferente,
+              recorriendo a caballo los encantadores senderos de arena que se
+              abren paso entre los árboles del bosque.
+            </p>
+            <p>
+              Una experiencia pensada para disfrutar sin apuros, donde el sonido
+              de la naturaleza, la tranquilidad del entorno y el suave andar de
+              los caballos te invitan a desconectarte de la rutina y disfrutar
+              del momento.
+            </p>
+            <p>
+              Por su ritmo tranquilo y su corta duración, es una opción ideal
+              para familias con niños pequeños, personas mayores y quienes
+              desean vivir su primera experiencia a caballo. ¡Solo necesitás
+              ganas de disfrutar de un paseo diferente!
+            </p>
+            <h3>Información de la cabalgata</h3>
+            <p><strong>Duración:</strong> 30 minutos</p>
+            <p>
+              <strong>Recorrido:</strong> Senderos por el bosque de Mar Azul
+            </p>
+            <p><strong>Salidas:</strong> De 9:00 a 12:00 hs</p>
+            <p class="cabalgata-precio">
+              <strong>Valor por persona:</strong> $20.000
+            </p>
+            <a
+              href="https://wa.me/5492255509562?text=Hola%21%20Quisiera%20consultar%20por%20la%20cabalgata%20Despertar%20del%20bosque."
+              class="btn-reservar"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Reservar por WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="footer-contenido">
+        <div class="footer-marca">
+          <img src="../img/logo.webp" alt="Logo Lo de Nico" />
+          <p>Viví la naturaleza de una manera diferente.</p>
+        </div>
+        <div class="footer-enlaces">
+          <h3>Explorá</h3>
+          <a href="../index.html#inicio">Inicio</a>
+          <a href="../index.html#nosotros">Nosotros</a>
+          <a href="../index.html#cabalgatas">Cabalgatas</a>
+          <a href="../contacto.html">Contacto</a>
+        </div>
+        <div class="footer-contacto">
+          <h3>Contacto</h3>
+          <a
+            href="https://wa.me/5492255509562"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp
+          </a>
+          <a
+            href="https://www.instagram.com/palenquelodenico36/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram
+          </a>
+          <p>Mar Azul, Partido de Villa Gesell</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Cabalgatas Lo de Nico. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+    <script src="../js/carrusel.js"></script>
+    <script src="js/menu.js"></script>
+  </body>
+</html>

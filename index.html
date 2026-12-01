@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cabalgatas Lo de Nico</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <picture>
+        <img id="logo" src="img/logo.webp" alt="Logo Lo de Nico" />
+      </picture>
+      <nav class="navbar">
+        <input type="checkbox" id="toggle-menu" />
+        <label
+          for="toggle-menu"
+          class="menu-icon"
+          aria-label="Abrir o cerrar menú"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 5h16" />
+            <path d="M4 12h16" />
+            <path d="M4 19h16" />
+          </svg>
+        </label>
+        <ul class="navbar-list">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#cabalgatas">Cabalgatas</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+    <section class="hero" id="inicio">
+      <video class="hero-video" autoplay muted loop playsinline>
+        <source src="img/portada.mov" type="video/mp4" />
+      </video>
+      <div class="hero-content">
+        <img src="img/hero-logo.png" alt="Logo Lo de Nico" class="hero-logo" />
+        <h1 class="hero-tittle">Cabalgatas "Lo de Nico"</h1>
+      </div>
+    </section>
+    <section class="cards" id="cabalgatas">
+      <h2>Nuestras cabalgatas</h2>
+      <ul>
+        <li>
+          <img src="img/despertar.jpeg" alt="Cabalgata por el bosque" />
+          <h3>Despertar del bosque</h3>
+          <p>
+            Descubrí la tranquilidad del bosque en un recorrido a caballo
+            rodeado de naturaleza.
+          </p>
+          <a href="cabalgatas/despertar.html">Ver más</a>
+        </li>
+        <li>
+          <img src="img/super.jpeg" alt="Cabalgata por la playa" />
+          <h3>Súper cabalgata</h3>
+          <p>
+            Una experiencia para disfrutar de los paisajes naturales a caballo.
+          </p>
+          <a href="cabalgatas/super.html">Ver más</a>
+        </li>
+        <li>
+          <img src="img/puesta.jpeg" alt="Cabalgata al atardecer" />
+          <h3>Puesta del sol</h3>
+          <p>
+            Disfrutá de un atardecer inolvidable mientras recorrés paisajes
+            únicos.
+          </p>
+          <a href="cabalgatas/puesta.html">Ver más</a>
+        </li>
+        <li>
+          <img src="img/amanecer.jpeg" alt="Cabalgata al amanecer" />
+          <h3>Amanecer</h3>
+          <p>
+            Una experiencia especial para conectar con la naturaleza al comenzar
+            el día.
+          </p>
+          <a href="cabalgatas/amanecer.html">Ver más</a>
+        </li>
+        <li>
+          <img src="img/nocturna.jpeg" alt="Cabalgata nocturna" />
+          <h3>Nocturna</h3>
+          <p>
+            Viví una experiencia diferente y descubrí la naturaleza de noche.
+          </p>
+          <a href="cabalgatas/nocturna.html">Ver más</a>
+        </li>
+      </ul>
+    </section>
+    <footer class="footer">
+      <div class="footer-contenido">
+            <div class="footer-marca">
+                <img src="img/logo.webp" alt="Logo Lo de Nico" />
+                <p>Viví la naturaleza de una manera diferente.</p>
+            </div>
+            <div class="footer-enlaces">
+                <h3>Explorá</h3>
+                <a href="#inicio">Inicio</a>
+                <a href="#nosotros">Nosotros</a>
+                <a href="#cabalgatas">Cabalgatas</a>
+                <a href="contacto.html">Contacto</a>
+            </div>
+            <div class="footer-contacto">
+                <h3>Contacto</h3>
+                <a
+                    href="https://wa.me/5492255509562"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    WhatsApp
+                </a>
+                <a
+                    href="https://www.instagram.com/palenquelodenico36/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Instagram
+                </a>
+                <p>Mar Azul, Partido de Villa Gesell</p>
+            </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Cabalgatas Lo de Nico. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+    <script src="js/menu.js"></script>
+  </body>
+</html>
