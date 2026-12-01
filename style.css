@@ -228,47 +228,49 @@ header {
   text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
 }
 
+.hero-tittle span {
+  white-space: nowrap;
+}
+
 /* ========================================
    HERO - TABLETS Y CELULARES
 ======================================== */
 
 @media (max-width: 768px) {
+  .hero {
+    height: 100svh;
+  }
 
-    .hero {
-        height: 100svh;
-    }
+  .hero-content {
+    justify-content: center;
+    padding: 65px 1.5rem 0;
+    gap: 3rem;
+  }
 
-    .hero-content {
-        justify-content: center;
-        padding: 65px 1.5rem 0;
-        gap: 3rem;
-    }
+  .hero-logo {
+    width: 300px;
+    max-width: 85%;
+  }
 
-    .hero-logo {
-        width: 300px;
-        max-width: 85%;
-    }
-
-    .hero-tittle {
-        font-size: 50px;
-        padding: 0;
-    }
+  .hero-tittle {
+    font-size: 50px;
+    padding: 0;
+  }
 }
 
 @media (max-width: 480px) {
+  .hero-content {
+    gap: 2rem;
+  }
 
-    .hero-content {
-        gap: 2rem;
-    }
+  .hero-logo {
+    width: 250px;
+  }
 
-    .hero-logo {
-        width: 250px;
-    }
-
-    .hero-tittle {
-        font-size: 38px;
-        line-height: 1.2;
-    }
+  .hero-tittle {
+    font-size: 38px;
+    line-height: 1.2;
+  }
 }
 
 /* ========================================
