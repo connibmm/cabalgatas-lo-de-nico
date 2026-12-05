@@ -1010,3 +1010,506 @@ header {
     padding: 3rem 1.25rem;
   }
 }
+
+/* ========================================
+   NOSOTROS - ESTILOS GENERALES
+======================================== */
+
+.historia {
+  background-color: #f7f3ef;
+  color: #38291f;
+  overflow: hidden;
+}
+
+/* ========================================
+   NOSOTROS - HERO
+======================================== */
+
+.historia-hero {
+  min-height: 380px;
+  margin-top: 65px;
+  padding: 4rem 2rem;
+  background: url("img/portada.jpeg");
+  background-size: cover;
+  background-position: center;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  color: white;
+}
+
+.historia-hero-contenido {
+  max-width: 900px;
+}
+
+.historia-hero h1 {
+  font-family: serif;
+  font-size: 64px;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.historia-hero p {
+  font-family: serif;
+  font-size: 27px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* ========================================
+   NOSOTROS - SEPARADORES DECORATIVOS
+======================================== */
+
+.historia-separador {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: #9c6644;
+  margin: 3rem auto 0;
+}
+
+.historia-separador span {
+  width: 100px;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.historia-separador svg {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.historia-hero .historia-separador,
+.historia-cierre .historia-separador {
+  color: white;
+}
+
+/* ========================================
+   NOSOTROS - SECCIONES DE HISTORIA
+======================================== */
+
+.historia-seccion {
+  padding: 4.5rem 2rem;
+  background-color: #f7f3ef;
+}
+
+.historia-fondo-alterno {
+  background-color: #ede0d4;
+}
+
+.historia-contenedor {
+  max-width: 1150px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.historia-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+}
+
+.historia-fila + .historia-fila {
+  margin-top: 4.5rem;
+}
+
+.historia-fila-invertida {
+  flex-direction: row-reverse;
+}
+
+/* ========================================
+   NOSOTROS - TEXTOS
+======================================== */
+
+.historia-texto {
+  flex: 1 1 55%;
+  min-width: 0;
+}
+
+.historia-texto h2 {
+  font-family: serif;
+  font-size: 32px;
+  font-weight: 500;
+  color: #7f5539;
+
+  border-left: 4px solid #9c6644;
+  padding-left: 1rem;
+  margin-bottom: 1.5rem;
+
+  line-height: 1.25;
+}
+
+.historia-texto p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.historia-texto p:last-child {
+  margin-bottom: 0;
+}
+
+.historia-texto-centrado {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* ========================================
+   NOSOTROS - FOTOGRAFÍAS
+======================================== */
+
+.historia-foto {
+  flex: 1 1 45%;
+  min-width: 0;
+  margin: 0;
+
+  background-color: #fffaf2;
+  padding: 10px 10px 14px;
+
+  border: 1px solid #d8c5af;
+  border-radius: 4px;
+
+  box-shadow: 2px 5px 12px rgba(62, 39, 23, 0.16);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.historia-foto img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 2px;
+}
+
+.historia-foto figcaption {
+  font-family: serif;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #7f5539;
+  text-align: center;
+  padding-top: 12px;
+}
+
+/* Fotografías históricas */
+
+.foto-antigua {
+  background-color: #efe0c9;
+  border-color: #d5bea0;
+}
+
+.foto-antigua img {
+  filter: sepia(0.35);
+}
+
+/* Inclinación de las fotografías */
+
+.inclinada-izquierda {
+  transform: rotate(-2.5deg);
+}
+
+.inclinada-derecha {
+  transform: rotate(2deg);
+}
+
+/* Al pasar el mouse */
+
+@media (hover: hover) {
+  .historia-foto:hover {
+    transform: rotate(0deg) scale(1.025);
+    box-shadow: 3px 8px 20px rgba(62, 39, 23, 0.2);
+  }
+}
+
+/* ========================================
+   NOSOTROS - COLLAGE DE NICO
+======================================== */
+
+.historia-collage {
+  flex: 1 1 45%;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 1rem 0;
+}
+
+.historia-collage .historia-foto {
+  flex: 0 0 54%;
+  position: relative;
+}
+
+.historia-collage .historia-foto:first-child {
+  transform: rotate(-6deg);
+  z-index: 1;
+}
+
+.historia-collage .historia-foto:last-child {
+  transform: rotate(5deg);
+  margin-left: -1.5rem;
+  margin-top: 4rem;
+  z-index: 2;
+}
+
+.historia-collage img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+@media (hover: hover) {
+  .historia-collage .historia-foto:hover {
+    transform: rotate(0deg) scale(1.04);
+    z-index: 3;
+  }
+}
+
+/* ========================================
+   NOSOTROS - FRASES DESTACADAS
+======================================== */
+
+.historia-frase {
+  max-width: 850px;
+  margin: 3.5rem auto 2rem;
+  padding: 1.75rem 2rem;
+
+  border-top: 1px solid #bda086;
+  border-bottom: 1px solid #bda086;
+
+  font-family: serif;
+  font-size: 26px;
+  font-style: italic;
+  line-height: 1.6;
+
+  text-align: center;
+  color: #7f5539;
+}
+
+/* ========================================
+   NOSOTROS - CIERRE
+======================================== */
+
+.historia-cierre {
+  min-height: 400px;
+  padding: 4rem 2rem;
+
+  background:
+    linear-gradient(rgba(35, 22, 13, 0.10), rgba(35, 22, 13, 0.20)),
+    url("img/cierre.png");
+
+  background-size: cover;
+  background-position: center;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: white;
+  text-align: center;
+}
+
+.historia-cierre-contenido {
+  max-width: 800px;
+}
+
+.historia-cierre .historia-separador {
+  margin: 0 auto 1.5rem;
+}
+
+.historia-cierre p {
+  font-family: serif;
+  font-size: 32px;
+  line-height: 1.5;
+  text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.historia-boton {
+  display: inline-block;
+
+  margin-top: 2rem;
+  padding: 1rem 2rem;
+
+  background-color: #f7f3ef;
+  color: #7f5539;
+
+  border-radius: 2rem;
+
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.historia-boton:hover {
+  background-color: #7f5539;
+  color: white;
+}
+
+/* ========================================
+   NOSOTROS - TABLETS
+======================================== */
+
+@media (max-width: 1000px) {
+  .historia-fila {
+    gap: 2.5rem;
+  }
+
+  .historia-texto h2 {
+    font-size: 28px;
+  }
+
+  .historia-seccion {
+    padding: 3.5rem 2rem;
+  }
+}
+
+/* ========================================
+   NOSOTROS - TABLETS Y CELULARES
+======================================== */
+
+@media (max-width: 768px) {
+  .historia-hero {
+    min-height: 330px;
+    padding: 3rem 1.5rem;
+  }
+
+  .historia-hero h1 {
+    font-size: 48px;
+  }
+
+  .historia-hero p {
+    font-size: 23px;
+  }
+
+  .historia-seccion {
+    padding: 3rem 1.5rem;
+  }
+
+  .historia-fila,
+  .historia-fila-invertida {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .historia-fila + .historia-fila {
+    margin-top: 3rem;
+  }
+
+  .historia-texto {
+    width: 100%;
+    flex: none;
+  }
+
+  .historia-texto h2 {
+    font-size: 28px;
+  }
+
+  .historia-foto {
+    width: 90%;
+    max-width: 480px;
+    flex: none;
+  }
+
+  .historia-collage {
+    width: 90%;
+    max-width: 480px;
+    flex: none;
+  }
+
+  .historia-frase {
+    font-size: 23px;
+    padding: 1.5rem 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .historia-cierre {
+    min-height: 350px;
+    padding: 3rem 1.5rem;
+  }
+
+  .historia-cierre p {
+    font-size: 27px;
+  }
+}
+
+/* ========================================
+   NOSOTROS - CELULARES PEQUEÑOS
+======================================== */
+
+@media (max-width: 480px) {
+  .historia-hero {
+    min-height: 300px;
+  }
+
+  .historia-hero h1 {
+    font-size: 40px;
+  }
+
+  .historia-hero p {
+    font-size: 21px;
+  }
+
+  .historia-seccion {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .historia-texto h2 {
+    font-size: 26px;
+    padding-left: 0.8rem;
+  }
+
+  .historia-texto p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .historia-foto {
+    padding: 8px 8px 12px;
+  }
+
+  .historia-foto figcaption {
+    font-size: 13px;
+  }
+
+  .historia-collage .historia-foto:last-child {
+    margin-left: -1rem;
+    margin-top: 2.5rem;
+  }
+
+  .historia-frase {
+    font-size: 21px;
+  }
+
+  .historia-cierre p {
+    font-size: 24px;
+  }
+
+  .historia-separador span {
+    width: 65px;
+  }
+}
+
+/* ========================================
+   NOSOTROS - MOVIMIENTO REDUCIDO
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .historia-foto,
+  .historia-boton {
+    transition: none;
+  }
+}
