@@ -1,0 +1,19 @@
+{
+  "id": "/admin/",
+  "name": "Lo de Nico - Reservas",
+  "short_name": "Lo de Nico",
+  "lang": "es-AR",
+  "start_url": "/admin/",
+  "scope": "/admin/",
+  "display": "standalone",
+  "background_color": "#f7f3ef",
+  "theme_color": "#7f5539",
+  "icons": [
+    {
+      "src": "../img/icono-admin.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
