@@ -1,0 +1,216 @@
+<!-- RULETA DE BENEFICIOS -->
+<dialog id="ruleta-modal" class="ruleta-modal">
+  <button
+    type="button"
+    id="ruleta-cerrar"
+    class="ruleta-cerrar"
+    aria-label="Cerrar ruleta"
+  >
+    &times;
+  </button>
+
+  <div class="ruleta-encabezado">
+    <span>CABALGATAS LO DE NICO</span>
+    <h2>¡Girá y ganá!</h2>
+    <p>Tu próxima aventura puede tener un beneficio especial.</p>
+  </div>
+
+  <div class="ruleta-contenedor" id="ruleta-contenedor">
+    <div class="ruleta-flecha"></div>
+
+    <div class="ruleta-disco" id="ruleta-disco">
+      <span style="--i: 0"><b>5% OFF</b></span>
+      <span style="--i: 1"><b>2×1</b></span>
+      <span style="--i: 2"><b>10% OFF</b></span>
+      <span style="--i: 3"><b>20% OFF</b></span>
+      <span style="--i: 4"><b>15% OFF</b></span>
+      <span style="--i: 5"><b>$5.000 OFF</b></span>
+    </div>
+
+    <button
+      type="button"
+      class="ruleta-centro"
+      id="ruleta-centro"
+      aria-label="Girar la ruleta"
+      disabled
+    >
+      GIRÁ
+    </button>
+  </div>
+
+  <p class="ruleta-aclaracion">
+    Beneficios exclusivos para la Súper Cabalgata y la Puesta del Sol.
+  </p>
+
+  <!-- PASO 1: CORREO ELECTRÓNICO -->
+
+  <form id="ruleta-paso-email" class="ruleta-formulario">
+    <input
+      type="email"
+      id="ruleta-email"
+      placeholder="Ingresá tu correo electrónico"
+      aria-label="Correo electrónico"
+      autocomplete="email"
+      required
+    />
+
+    <button type="submit" class="ruleta-btn" id="ruleta-enviar">
+      Continuar
+    </button>
+  </form>
+
+  <!-- PASO 2: VERIFICACIÓN -->
+
+  <form id="ruleta-paso-codigo" class="ruleta-formulario" hidden>
+    <p>Ingresá el código de seis dígitos que enviamos a tu correo.</p>
+
+    <input
+      type="text"
+      id="ruleta-codigo"
+      placeholder="000000"
+      aria-label="Código de verificación"
+      maxlength="6"
+      minlength="6"
+      pattern="[0-9]{6}"
+      inputmode="numeric"
+      autocomplete="one-time-code"
+      required
+    />
+
+    <button type="submit" class="ruleta-btn" id="ruleta-verificar">
+      Verificar correo
+    </button>
+
+    <button type="button" class="ruleta-btn-texto" id="ruleta-reenviar">
+      Reenviar código
+    </button>
+
+    <button type="button" class="ruleta-btn-texto" id="ruleta-cambiar-email">
+      Cambiar correo electrónico
+    </button>
+  </form>
+
+  <!-- PASO 3: SORTEO -->
+
+  <div id="ruleta-paso-girar" hidden>
+    <p>¡Tu correo está verificado!</p>
+    <label class="ruleta-checkbox">
+      <input type="checkbox" id="ruleta-terminos" />
+      <span>
+        Acepto los
+        <a href="/terminos.html" target="_blank" rel="noopener noreferrer"
+          >términos y condiciones</a
+        >
+        y la
+        <a href="/privacidad.html" target="_blank" rel="noopener noreferrer"
+          >política de privacidad</a
+        >.
+      </span>
+    </label>
+
+    <label class="ruleta-checkbox">
+      <input type="checkbox" id="ruleta-promociones" />
+      <span> Quiero recibir novedades y promociones. (Opcional) </span>
+    </label>
+
+    <button type="button" class="ruleta-btn" id="ruleta-girar">
+      ¡Girar la ruleta!
+    </button>
+    <button
+      type="button"
+      class="ruleta-btn-texto"
+      id="ruleta-regresar-beneficios"
+      hidden
+    >
+      Volver a mis beneficios
+    </button>
+  </div>
+
+  <!-- PASO 4: RESULTADO -->
+
+  <div id="ruleta-paso-resultado" hidden>
+    <h3 id="ruleta-resultado-titulo">¡Felicitaciones!</h3>
+
+    <p
+      id="ruleta-temporada-principal"
+      class="ruleta-cupon-temporada"
+      hidden
+    ></p>
+
+    <p id="ruleta-beneficio"></p>
+
+    <div class="ruleta-cupon">
+      <span>TU CÓDIGO DE BENEFICIO</span>
+      <strong id="ruleta-cupon-codigo"></strong>
+    </div>
+
+    <p id="ruleta-vencimiento"></p>
+    <p id="ruleta-estado"></p>
+
+    <a
+      id="ruleta-usar-cupon"
+      class="ruleta-btn"
+      target="_blank"
+      rel="noopener noreferrer"
+      hidden
+    >
+      Usar mi cupón
+    </a>
+
+    <div id="ruleta-cupones-adicionales" hidden></div>
+
+    <div id="ruleta-nueva-temporada" hidden>
+      <h3>¡Comenzó una nueva temporada!</h3>
+
+      <p>Ya podés volver a girar la ruleta y ganar otro beneficio.</p>
+
+      <button type="button" class="ruleta-btn" id="ruleta-volver-girar">
+        🎁 ¡Volvé a girar!
+      </button>
+
+      <p class="ruleta-nota">Los beneficios no son acumulables.</p>
+    </div>
+
+    <button type="button" class="ruleta-btn-texto" id="ruleta-seguir">
+      Seguir explorando las cabalgatas
+    </button>
+    <button type="button" class="ruleta-btn-texto" id="ruleta-cerrar-sesion">
+      Cerrar sesión y cambiar correo
+    </button>
+  </div>
+
+  <p id="ruleta-mensaje" role="status" aria-live="polite"></p>
+
+  <p class="ruleta-nota" id="ruleta-nota">
+    Una oportunidad por temporada. ¡Siempre ganás!
+  </p>
+</dialog>
+
+<!-- BOTÓN FLOTANTE -->
+
+<button
+  type="button"
+  id="ruleta-flotante"
+  class="ruleta-flotante"
+  aria-label="Abrir ruleta de beneficios"
+  hidden
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="26"
+    height="26"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <rect x="3" y="8" width="18" height="4" rx="1" />
+    <path d="M5 12v8h14v-8" />
+    <path d="M12 8v12" />
+    <path d="M12 8H7.5A2.5 2.5 0 1 1 10 5.5L12 8Z" />
+    <path d="M12 8h4.5A2.5 2.5 0 1 0 14 5.5L12 8Z" />
+  </svg>
+</button>

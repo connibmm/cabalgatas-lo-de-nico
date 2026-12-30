@@ -1,0 +1,626 @@
+/* ========================================
+   RULETA - BOTÓN PRINCIPAL
+======================================== */
+
+.hero-ruleta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  margin-top: -1rem;
+  background-color: #e6ccb2;
+  color: #7f5539;
+  border: 1.5px solid #e6ccb2;
+  border-radius: 2rem;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-ruleta:hover {
+    background-color: #7f5539;
+    color: white;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-ruleta {
+    font-size: 14px;
+    padding: 0.65rem 1.25rem;
+    margin-top: -0.5rem;
+  }
+}
+
+/* ========================================
+   RULETA - VENTANA EMERGENTE
+======================================== */
+
+.ruleta-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: calc(100% - 2rem);
+  max-width: 440px;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: 2rem 1.75rem 1.5rem;
+  background-color: #f7f3ef;
+  color: #7f5539;
+  border: 1px solid #e6ccb2;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 60px rgba(0, 0, 0, 0.3);
+}
+
+.ruleta-modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(3px);
+}
+
+.ruleta-modal [hidden],
+.ruleta-flotante[hidden] {
+  display: none !important;
+}
+
+.ruleta-cerrar {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  background: transparent;
+  color: #7f5539;
+  font-size: 30px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.ruleta-encabezado > span {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #9c6644;
+}
+
+.ruleta-encabezado h2 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: normal;
+  margin: 10px 0;
+}
+
+.ruleta-encabezado p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   RULETA - DISCO Y PREMIOS
+======================================== */
+
+.ruleta-contenedor {
+  position: relative;
+  width: 100%;
+  max-width: 290px;
+  aspect-ratio: 1;
+  margin: 1.5rem auto 1rem;
+}
+
+.ruleta-disco {
+  position: absolute;
+  inset: 0;
+  border: 7px solid #7f5539;
+  border-radius: 50%;
+  background: conic-gradient(
+    from -30deg,
+    #e6ccb2 0deg 60deg,
+    #9c6644 60deg 120deg,
+    #e6ccb2 120deg 180deg,
+    #9c6644 180deg 240deg,
+    #e6ccb2 240deg 300deg,
+    #9c6644 300deg 360deg
+  );
+  box-shadow: 0 5px 15px rgba(127, 85, 57, 0.25);
+  transition: transform 5s cubic-bezier(0.12, 0.7, 0.1, 1);
+}
+
+.ruleta-disco span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50%;
+  height: 24px;
+  margin-top: -12px;
+  transform-origin: left center;
+  transform: rotate(calc(var(--i) * 60deg - 90deg));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 12%;
+  padding-right: 0;
+  font-size: clamp(11px, 3.5vw, 15px);
+  font-weight: 700;
+  white-space: nowrap;
+  color: #7f5539;
+}
+
+.ruleta-disco span b {
+  display: block;
+  direction: ltr;
+}
+
+.ruleta-disco span:nth-child(n + 4) b {
+  transform: rotate(180deg);
+}
+
+.ruleta-disco span:nth-child(4),
+.ruleta-disco span:nth-child(5),
+.ruleta-disco span:nth-child(6) {
+  direction: rtl;
+}
+
+.ruleta-disco span:nth-child(6) {
+  font-size: clamp(10px, 3vw, 13px);
+}
+
+.ruleta-disco span:nth-child(even) {
+  color: white;
+}
+
+.ruleta-disco::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    #e6ccb2 0deg 1.5deg,
+    transparent 1.5deg 15deg
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 4px),
+    #000 calc(100% - 4px)
+  );
+  pointer-events: none;
+}
+
+.ruleta-centro {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 21%;
+  aspect-ratio: 1;
+  border: 3px solid #f7f3ef;
+  border-radius: 50%;
+  background-color: #7f5539;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.ruleta-centro:disabled {
+  cursor: default;
+}
+
+.ruleta-centro:not(:disabled):hover {
+  background-color: #9c6644;
+}
+
+.ruleta-centro:not(:disabled) {
+  animation: ruleta-pulso 1.5s infinite;
+}
+
+@keyframes ruleta-pulso {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(127, 85, 57, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(127, 85, 57, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ruleta-centro:not(:disabled) {
+    animation: none;
+  }
+}
+
+.ruleta-flecha {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 28px;
+  background-color: #5c3d2e;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  z-index: 2;
+}
+
+.ruleta-aclaracion {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+/* ========================================
+   RULETA - FORMULARIOS Y BOTONES
+======================================== */
+
+.ruleta-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ruleta-formulario > input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e6ccb2;
+  border-radius: 8px;
+  background-color: white;
+  color: #5c3d2e;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.ruleta-formulario > input:focus {
+  outline: 2px solid #9c6644;
+  outline-offset: 2px;
+}
+
+.ruleta-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.ruleta-checkbox input {
+  accent-color: #7f5539;
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+}
+
+#ruleta-ver-terminos {
+  background: transparent;
+  color: #7f5539;
+  font-family: inherit;
+  font-size: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ruleta-btn {
+  display: block;
+  width: 100%;
+  padding: 13px 20px;
+  background-color: #7f5539;
+  color: white;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.ruleta-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.ruleta-btn-texto {
+  background: transparent;
+  color: #7f5539;
+  font-family: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 5px;
+}
+
+#ruleta-codigo {
+  text-align: center;
+  font-size: 24px;
+  letter-spacing: 6px;
+}
+
+#ruleta-paso-codigo p,
+#ruleta-paso-girar p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#ruleta-paso-girar .ruleta-btn {
+  margin-top: 12px;
+}
+
+#ruleta-mensaje {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+
+#ruleta-mensaje:empty {
+  display: none;
+}
+
+.ruleta-nota {
+  font-size: 11px;
+  color: #8c7b70;
+  margin-top: 12px;
+}
+
+#ruleta-cerrar-sesion {
+  font-size: 11px;
+  color: #8c7b70;
+  margin-top: -10px;
+}
+
+/* ========================================
+   RULETA - CUPÓN OBTENIDO
+======================================== */
+
+#ruleta-paso-resultado {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#ruleta-resultado-titulo {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: normal;
+}
+
+#ruleta-beneficio {
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.ruleta-cupon {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 10px;
+  background-color: #ede0d4;
+  border: 1px dashed #9c6644;
+  border-radius: 12px;
+}
+
+.ruleta-cupon span {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.ruleta-cupon strong {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+#ruleta-vencimiento,
+#ruleta-estado {
+  font-size: 14px;
+}
+
+/* ========================================
+   RULETA - BOTÓN FLOTANTE
+======================================== */
+
+.ruleta-flotante {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 10;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2px solid #e6ccb2;
+  background-color: #7f5539;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ruleta-btn:hover,
+  .ruleta-flotante:hover {
+    background-color: #9c6644;
+  }
+}
+
+/* ========================================
+   RULETA - RESPONSIVE
+======================================== */
+
+@media (max-width: 480px) {
+  .ruleta-modal {
+    padding: 1.75rem 1.25rem 1.25rem;
+    width: calc(100% - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
+  }
+
+  .ruleta-encabezado h2 {
+    font-size: 30px;
+  }
+
+  .ruleta-contenedor {
+    max-width: 245px;
+    margin: 1.25rem auto 1rem;
+  }
+
+  .ruleta-flotante {
+    width: 52px;
+    height: 52px;
+    bottom: 16px;
+    right: 16px;
+  }
+
+  #ruleta-beneficio {
+    font-size: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ruleta-disco {
+    transition-duration: 0.01s;
+  }
+}
+
+/* ========================================
+   ACEPTACIÓN DE TÉRMINOS
+======================================== */
+
+#ruleta-paso-girar .ruleta-checkbox {
+  margin-top: 12px;
+}
+
+/* ========================================
+    OCULTAR BOTÓN DE CUPÓN NO DISPONIBLE 
+======================================== */
+
+#ruleta-usar-cupon[hidden] {
+  display: none !important;
+}
+
+/* ========================================
+   BENEFICIOS DE DISTINTAS TEMPORADAS
+======================================== */
+
+#ruleta-cupones-adicionales {
+  display: grid;
+  gap: 15px;
+  margin-top: 18px;
+}
+
+.ruleta-cupon-adicional {
+  border: 1px solid #d6bba5;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+}
+
+.ruleta-cupon-temporada {
+  font-size: 12px;
+  color: #8c7b70;
+  margin-bottom: 8px;
+}
+
+.ruleta-cupon-adicional h3 {
+  color: #7f5539;
+  font-size: 26px;
+  margin: 8px 0;
+}
+
+.ruleta-cupon-adicional .ruleta-btn {
+  margin-top: 12px;
+}
+
+#ruleta-nueva-temporada {
+  border-top: 1px solid #d6bba5;
+  margin-top: 20px;
+  padding-top: 20px;
+  text-align: center;
+}
+
+#ruleta-nueva-temporada h3 {
+  color: #7f5539;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+#ruleta-nueva-temporada p {
+  margin-bottom: 12px;
+}
+
+#ruleta-volver-girar {
+  background-color: #9c6644;
+}
+
+#ruleta-volver-girar:hover {
+  background-color: #7f5539;
+}
+
+#ruleta-cupones-adicionales[hidden],
+#ruleta-nueva-temporada[hidden] {
+  display: none !important;
+}
+
+.ruleta-cupon-adicional .vencimiento-adicional {
+  margin-top: 14px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.ruleta-cupon-adicional .estado-adicional {
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+/* Barra de desplazamiento del modal */
+
+.ruleta-modal {
+  scrollbar-width: thin;
+  scrollbar-color: #b08968 transparent;
+}
+
+.ruleta-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ruleta-modal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ruleta-modal::-webkit-scrollbar-thumb {
+  background: #b08968;
+  border-radius: 10px;
+}
+
+.ruleta-modal::-webkit-scrollbar-thumb:hover {
+  background: #7f5539;
+}
+
+.ruleta-modal::-webkit-scrollbar-button {
+  display: none;
+}
+
+#ruleta-paso-resultado #ruleta-mensaje {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 12px 0 0;
+  text-align: center;
+}
+
+#ruleta-mensaje:empty {
+  display: none;
+}
+
+#ruleta-temporada-principal {
+  font-size: 12px;
+  color: #8c7b6e;
+  margin: 12px 0 4px;
+}

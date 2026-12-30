@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <title>Administración | Cabalgatas Lo de Nico</title>
+
+    <link rel="icon" href="../img/logo-email.png" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+
+  <body>
+    <main id="pantalla-login" class="pantalla-login">
+      <div class="login-tarjeta">
+        <header class="login-encabezado">
+          <img
+            src="../img/logo-email.png"
+            alt="Cabalgatas Lo de Nico"
+            class="login-logo"
+          />
+
+          <p>CABALGATAS LO DE NICO</p>
+          <span>Mar Azul · Villa Gesell</span>
+        </header>
+
+        <div class="login-contenido">
+          <h1>Panel administrativo</h1>
+          <p class="login-descripcion">
+            Ingresá a tu cuenta para gestionar los beneficios y las reservas.
+          </p>
+
+          <form id="formulario-login">
+            <label for="login-email">Correo electrónico</label>
+            <input
+              type="email"
+              id="login-email"
+              placeholder="Ingresá tu correo"
+              autocomplete="username"
+              required
+            />
+
+            <label for="login-password">Contraseña</label>
+            <input
+              type="password"
+              id="login-password"
+              placeholder="Ingresá tu contraseña"
+              autocomplete="current-password"
+              required
+            />
+
+            <button type="submit" id="boton-login" disabled>
+              Iniciar sesión
+            </button>
+
+            <p id="login-mensaje" role="status" aria-live="polite"></p>
+          </form>
+
+          <a href="../index.html" class="login-volver">
+            Volver a la página principal
+          </a>
+        </div>
+      </div>
+
+      <footer class="login-footer">
+        © Cabalgatas Lo de Nico · Acceso privado
+      </footer>
+    </main>
+    <main id="pantalla-admin" hidden>
+      <header class="admin-encabezado">
+        <div class="admin-identidad">
+          <img src="../img/logo-email.png" alt="Cabalgatas Lo de Nico" />
+
+          <div>
+            <p>CABALGATAS LO DE NICO</p>
+            <h1>Panel administrativo</h1>
+          </div>
+        </div>
+
+        <button type="button" id="boton-cerrar-sesion">Cerrar sesión</button>
+      </header>
+
+      <section class="admin-contenido">
+        <h2>¡Bienvenido, Nico!</h2>
+        <p>Desde acá vas a poder gestionar los beneficios y las reservas.</p>
+        <p id="admin-mensaje" role="status"></p>
+        <!-- Listado general de reservas -->
+
+        <section class="admin-tarjeta" id="listado-reservas">
+          <h2>Reservas</h2>
+
+          <p class="admin-descripcion">
+            Consultá y gestioná las reservas de cabalgatas realizadas con
+            beneficios.
+          </p>
+
+          <div class="admin-accesos-fechas">
+            <button
+              type="button"
+              class="admin-btn-secundario"
+              id="reservas-hoy"
+            >
+              Hoy
+            </button>
+
+            <button
+              type="button"
+              class="admin-btn-secundario"
+              id="reservas-manana"
+            >
+              Mañana
+            </button>
+
+            <button
+              type="button"
+              class="admin-btn-secundario"
+              id="reservas-todas"
+            >
+              Todas
+            </button>
+          </div>
+
+          <form id="formulario-filtros-reservas" class="admin-formulario">
+            <div class="admin-formulario-fila">
+              <div>
+                <label for="reservas-desde">Desde</label>
+                <input type="date" id="reservas-desde" />
+              </div>
+
+              <div>
+                <label for="reservas-hasta">Hasta</label>
+                <input type="date" id="reservas-hasta" />
+              </div>
+            </div>
+
+            <label for="reservas-estado">Estado</label>
+
+            <select id="reservas-estado">
+              <option value="">Todos los estados</option>
+              <option value="confirmada">Confirmadas</option>
+              <option value="realizada">Realizadas</option>
+              <option value="cancelada">Canceladas</option>
+            </select>
+
+            <button type="submit" class="admin-btn" id="boton-filtrar-reservas">
+              Buscar reservas
+            </button>
+          </form>
+
+          <p id="listado-reservas-mensaje" role="status" aria-live="polite"></p>
+
+          <div id="resumen-reservas" hidden>
+            <div class="admin-resumen-item">
+              <strong id="total-confirmadas">0</strong>
+              <span>Confirmadas</span>
+            </div>
+
+            <div class="admin-resumen-item">
+              <strong id="total-realizadas">0</strong>
+              <span>Realizadas</span>
+            </div>
+
+            <div class="admin-resumen-item">
+              <strong id="total-canceladas">0</strong>
+              <span>Canceladas</span>
+            </div>
+          </div>
+
+          <div id="resultado-listado-reservas"></div>
+        </section>
+        <section class="admin-tarjeta">
+          <h2>Consultar cupón</h2>
+
+          <p class="admin-descripcion">
+            Ingresá el código del beneficio para comprobar su validez y
+            disponibilidad.
+          </p>
+
+          <form id="formulario-buscar-cupon">
+            <label for="buscar-codigo">Código del cupón</label>
+
+            <input
+              type="text"
+              id="buscar-codigo"
+              placeholder="LDN-XXXXXXXXXXXX"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              required
+            />
+
+            <button
+              type="submit"
+              id="boton-buscar-cupon"
+              class="admin-btn"
+              disabled
+            >
+              Buscar cupón
+            </button>
+          </form>
+
+          <p id="buscar-mensaje" role="status" aria-live="polite"></p>
+
+          <div id="buscar-resultado" hidden></div>
+          <section id="registro-reserva" hidden>
+            <h2>Registrar reserva</h2>
+
+            <div class="admin-reserva-beneficio">
+              <span>BENEFICIO SELECCIONADO</span>
+              <strong id="reserva-beneficio"></strong>
+              <p id="reserva-codigo"></p>
+            </div>
+
+            <form id="formulario-reserva" class="admin-formulario">
+              <label for="reserva-nombre"> Nombre y apellido </label>
+
+              <input
+                type="text"
+                id="reserva-nombre"
+                placeholder="Nombre del cliente"
+                minlength="3"
+                maxlength="150"
+                required
+              />
+
+              <label for="reserva-telefono"> WhatsApp </label>
+
+              <input
+                type="tel"
+                id="reserva-telefono"
+                placeholder="Número de teléfono"
+                minlength="6"
+                maxlength="30"
+                required
+              />
+
+              <label for="reserva-cabalgata"> Cabalgata </label>
+
+              <select id="reserva-cabalgata" required>
+                <option value="">Seleccioná una cabalgata</option>
+                <option value="super">Súper Cabalgata</option>
+                <option value="puesta_del_sol">Puesta del Sol</option>
+              </select>
+
+              <label for="reserva-personas"> Cantidad de personas </label>
+
+              <input
+                type="number"
+                id="reserva-personas"
+                min="1"
+                step="1"
+                value="1"
+                required
+              />
+
+              <div class="admin-formulario-fila">
+                <div>
+                  <label for="reserva-fecha">Fecha</label>
+
+                  <input type="date" id="reserva-fecha" required />
+                </div>
+
+                <div>
+                  <label for="reserva-hora">Horario</label>
+
+                  <input type="time" id="reserva-hora" required />
+                </div>
+              </div>
+
+              <label for="reserva-observaciones">
+                Observaciones (opcional)
+              </label>
+
+              <textarea
+                id="reserva-observaciones"
+                rows="4"
+                maxlength="1000"
+                placeholder="Información adicional sobre la reserva..."
+              ></textarea>
+
+              <button
+                type="submit"
+                id="boton-confirmar-reserva"
+                class="admin-btn"
+                disabled
+              >
+                Confirmar reserva
+              </button>
+
+              <button
+                type="button"
+                id="boton-cancelar-registro"
+                class="admin-btn-secundario"
+              >
+                Cancelar
+              </button>
+            </form>
+
+            <p id="reserva-mensaje" role="status" aria-live="polite"></p>
+          </section>
+          <section id="reprogramar-reserva" hidden>
+            <h2>Reprogramar reserva</h2>
+
+            <div class="admin-reserva-beneficio">
+              <span>BENEFICIO SELECCIONADO</span>
+              <strong id="reprogramar-beneficio"></strong>
+              <p id="reprogramar-codigo"></p>
+            </div>
+
+            <div class="admin-fecha-original">
+              <span>Fecha y horario originales</span>
+              <strong id="reprogramar-fecha-original"></strong>
+            </div>
+
+            <form id="formulario-reprogramar" class="admin-formulario">
+              <div class="admin-formulario-fila">
+                <div>
+                  <label for="reprogramar-fecha"> Nueva fecha </label>
+
+                  <input type="date" id="reprogramar-fecha" required />
+                </div>
+
+                <div>
+                  <label for="reprogramar-hora"> Nuevo horario </label>
+
+                  <input type="time" id="reprogramar-hora" required />
+                </div>
+              </div>
+
+              <label for="reprogramar-motivo">
+                Motivo de la reprogramación (opcional)
+              </label>
+
+              <textarea
+                id="reprogramar-motivo"
+                rows="4"
+                maxlength="1000"
+                placeholder="Ej.: condiciones climáticas desfavorables..."
+              ></textarea>
+
+              <p class="admin-aviso-reprogramacion">
+                El cliente conservará su beneficio aunque la nueva fecha sea
+                posterior al vencimiento original del cupón.
+              </p>
+
+              <button
+                type="submit"
+                id="boton-confirmar-reprogramacion"
+                class="admin-btn"
+                disabled
+              >
+                Confirmar reprogramación
+              </button>
+
+              <button
+                type="button"
+                id="boton-cancelar-reprogramacion"
+                class="admin-btn-secundario"
+              >
+                Volver
+              </button>
+            </form>
+
+            <p id="reprogramar-mensaje" role="status" aria-live="polite"></p>
+          </section>
+          <section id="cancelar-reserva" hidden>
+            <h2 id="cancelar-reserva-titulo">Cancelar reserva</h2>
+
+            <div class="admin-reserva-beneficio">
+              <span>BENEFICIO SELECCIONADO</span>
+              <strong id="cancelar-beneficio"></strong>
+              <p id="cancelar-codigo"></p>
+            </div>
+
+            <div class="admin-fecha-original">
+              <span>Cliente</span>
+              <strong id="cancelar-cliente"></strong>
+
+              <span>Fecha y horario de la cabalgata</span>
+              <strong id="cancelar-fecha"></strong>
+            </div>
+
+            <form id="formulario-cancelar-reserva" class="admin-formulario">
+              <label for="cancelar-motivo"> Motivo (opcional) </label>
+
+              <textarea
+                id="cancelar-motivo"
+                rows="4"
+                maxlength="1000"
+                placeholder="Información adicional..."
+              ></textarea>
+
+              <div class="admin-aviso-cancelacion">
+                <strong>¡Atención!</strong>
+
+                <p id="cancelar-aviso">
+                  Esta acción cancelará la reserva e invalidará definitivamente
+                  el beneficio del cliente. No podrá volver a utilizar este
+                  cupón.
+                </p>
+              </div>
+
+              <label class="admin-confirmacion-cancelacion">
+                <input type="checkbox" id="aceptar-cancelacion" required />
+
+                <span id="cancelar-confirmacion-texto">
+                  Confirmo que deseo cancelar esta reserva e invalidar el
+                  beneficio.
+                </span>
+              </label>
+
+              <button
+                type="submit"
+                id="boton-confirmar-cancelacion"
+                class="admin-btn admin-btn-rojo"
+                disabled
+              >
+                Confirmar cancelación
+              </button>
+
+              <button
+                type="button"
+                id="boton-volver-cancelacion"
+                class="admin-btn-secundario"
+              >
+                Volver
+              </button>
+            </form>
+
+            <p id="cancelar-mensaje" role="status" aria-live="polite"></p>
+          </section>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1109 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap");
+
+:root {
+  --marron: #9c6644;
+  --marron-oscuro: #7f5539;
+  --beige: #ede0d4;
+  --crema: #f7f3ef;
+  --borde: #d8c4b1;
+  --texto: #4b3a2e;
+  --texto-secundario: #8c7b6e;
+  --verde: #387044;
+  --rojo: #b33a3a;
+  --blanco: #ffffff;
+}
+
+/* Estilos generales */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  background-color: var(--beige);
+  color: var(--texto);
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 16px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Pantalla de inicio de sesión */
+
+.pantalla-login {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+}
+
+.login-tarjeta {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--crema);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(79, 52, 34, 0.12);
+}
+
+/* Encabezado */
+
+.login-encabezado {
+  background-color: var(--marron);
+  color: var(--blanco);
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.login-logo {
+  width: 115px;
+  height: 115px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 18px;
+}
+
+.login-encabezado p {
+  font-size: 14px;
+  letter-spacing: 2px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.login-encabezado span {
+  font-size: 12px;
+}
+
+/* Contenido */
+
+.login-contenido {
+  padding: 30px;
+}
+
+.login-contenido h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--marron-oscuro);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.login-descripcion {
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--texto-secundario);
+  margin-bottom: 28px;
+}
+
+/* Formulario */
+
+#formulario-login {
+  display: flex;
+  flex-direction: column;
+}
+
+#formulario-login label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--marron-oscuro);
+  margin-bottom: 8px;
+}
+
+#formulario-login input {
+  width: 100%;
+  padding: 13px 14px;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  color: var(--texto);
+  margin-bottom: 20px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+#formulario-login input:focus {
+  border-color: var(--marron);
+  box-shadow: 0 0 0 3px rgba(156, 102, 68, 0.12);
+}
+
+#formulario-login input::placeholder {
+  color: #999;
+}
+
+/* Botón de inicio de sesión */
+
+#boton-login {
+  width: 100%;
+  border: none;
+  border-radius: 30px;
+  background-color: var(--marron-oscuro);
+  color: var(--blanco);
+  padding: 14px 20px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+#boton-login:hover:not(:disabled) {
+  background-color: #68452e;
+}
+
+/* Mensajes */
+
+#login-mensaje {
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.5;
+  margin-top: 14px;
+}
+
+#login-mensaje:empty {
+  display: none;
+}
+
+/* Enlace y pie de página */
+
+.login-volver {
+  display: block;
+  text-align: center;
+  font-size: 13px;
+  color: var(--marron-oscuro);
+  margin-top: 24px;
+}
+
+.login-footer {
+  font-size: 12px;
+  color: var(--texto-secundario);
+  text-align: center;
+  margin-top: 22px;
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 480px) {
+  .pantalla-login {
+    padding: 20px 15px;
+  }
+
+  .login-contenido {
+    padding: 25px 22px;
+  }
+
+  .login-encabezado {
+    padding: 25px 15px;
+  }
+
+  .login-logo {
+    width: 95px;
+    height: 95px;
+  }
+
+  .login-contenido h1 {
+    font-size: 25px;
+  }
+}
+
+/* Encabezado del panel administrativo */
+
+.admin-encabezado {
+  background-color: var(--marron);
+  color: var(--blanco);
+  padding: 20px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.admin-identidad {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.admin-identidad img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
+
+.admin-identidad p {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  margin-bottom: 5px;
+}
+
+.admin-identidad h1 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+#boton-cerrar-sesion {
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-size: 13px;
+}
+
+#boton-cerrar-sesion:hover {
+  background-color: var(--marron-oscuro);
+}
+
+.admin-contenido {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.admin-contenido h2 {
+  font-family: Georgia, serif;
+  color: var(--marron-oscuro);
+  font-weight: 500;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.admin-contenido p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .admin-identidad img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .admin-identidad h1 {
+    font-size: 21px;
+  }
+
+  .admin-identidad p {
+    font-size: 9px;
+  }
+}
+
+/* Buscador de cupones */
+
+.admin-tarjeta {
+  background-color: var(--crema);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 25px;
+  box-shadow: 0 4px 15px rgba(79, 52, 34, 0.06);
+}
+
+.admin-tarjeta h2 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.admin-descripcion {
+  color: var(--texto-secundario);
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+#formulario-buscar-cupon {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#formulario-buscar-cupon label {
+  color: var(--marron-oscuro);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#buscar-codigo {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background-color: var(--blanco);
+  color: var(--texto);
+  text-transform: uppercase;
+  outline: none;
+}
+
+#buscar-codigo:focus {
+  border-color: var(--marron);
+  box-shadow: 0 0 0 3px rgba(156, 102, 68, 0.12);
+}
+
+.admin-btn {
+  width: 100%;
+  background-color: var(--marron-oscuro);
+  color: var(--blanco);
+  border: none;
+  border-radius: 30px;
+  padding: 14px 20px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.admin-btn:hover:not(:disabled) {
+  background-color: #68452e;
+}
+
+#buscar-mensaje {
+  font-size: 14px;
+  text-align: center;
+  margin-top: 15px;
+}
+
+#buscar-mensaje:empty {
+  display: none;
+}
+
+#buscar-resultado {
+  margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+  .admin-tarjeta {
+    padding: 20px;
+  }
+}
+
+/* Tarjeta del cupón encontrado */
+
+.admin-cupon {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.admin-cupon-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.admin-cupon-autentico {
+  color: var(--verde);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.admin-estado {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.estado-disponible {
+  background-color: #e4efe5;
+  color: #387044;
+}
+
+.estado-reservado {
+  background-color: #f3e6cf;
+  color: #926b30;
+}
+
+.estado-utilizado {
+  background-color: #e8e8e8;
+  color: #666;
+}
+
+.estado-cancelado,
+.estado-vencido {
+  background-color: #f7e2e2;
+  color: #b33a3a;
+}
+
+#admin-cupon-beneficio {
+  font-size: 34px;
+  text-align: center;
+  color: var(--marron-oscuro);
+  margin-bottom: 8px;
+}
+
+#admin-cupon-codigo {
+  text-align: center;
+  color: var(--texto-secundario);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.admin-cupon-datos {
+  margin: 25px 0;
+  border-top: 1px solid var(--borde);
+}
+
+.admin-dato {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px 0;
+  border-bottom: 1px solid #eee5dc;
+}
+
+.admin-dato span {
+  color: var(--texto-secundario);
+  font-size: 12px;
+}
+
+.admin-dato strong {
+  color: var(--texto);
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .admin-cupon {
+    padding: 16px;
+  }
+
+  #admin-cupon-beneficio {
+    font-size: 28px;
+  }
+}
+
+/* Formulario de registro de reservas */
+
+#registro-reserva {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+#registro-reserva h2 {
+  margin-bottom: 20px;
+}
+
+.admin-reserva-beneficio {
+  background-color: #ede0d4;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.admin-reserva-beneficio span {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--marron);
+  margin-bottom: 10px;
+}
+
+.admin-reserva-beneficio strong {
+  display: block;
+  font-size: 30px;
+  color: var(--marron-oscuro);
+}
+
+.admin-reserva-beneficio p {
+  font-size: 13px;
+  color: var(--texto-secundario);
+  margin-top: 8px;
+}
+
+.admin-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-formulario label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--marron-oscuro);
+}
+
+.admin-formulario input,
+.admin-formulario select,
+.admin-formulario textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background-color: var(--blanco);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.admin-formulario input:focus,
+.admin-formulario select:focus,
+.admin-formulario textarea:focus {
+  border-color: var(--marron);
+  box-shadow: 0 0 0 3px rgba(156, 102, 68, 0.12);
+}
+
+.admin-formulario textarea {
+  resize: vertical;
+}
+
+.admin-formulario-fila {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.admin-formulario-fila > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#boton-confirmar-reserva {
+  margin-top: 10px;
+}
+
+.admin-btn-secundario {
+  background: transparent;
+  border: none;
+  color: var(--marron-oscuro);
+  text-decoration: underline;
+  font-size: 14px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+#reserva-mensaje {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+#reserva-mensaje:empty {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  #registro-reserva {
+    padding: 16px;
+  }
+
+  .admin-formulario-fila {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Acciones de gestión de reservas */
+
+#admin-gestionar-reserva {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid var(--borde);
+}
+
+#admin-gestionar-reserva h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--marron-oscuro);
+  margin-bottom: 5px;
+}
+
+.admin-btn-verde {
+  background-color: var(--verde);
+}
+
+.admin-btn-verde:hover:not(:disabled) {
+  background-color: #2c5c36;
+}
+
+.admin-btn-peligro {
+  background-color: transparent;
+  border: 1px solid var(--rojo);
+  color: var(--rojo);
+}
+
+.admin-btn-peligro:hover:not(:disabled) {
+  background-color: #f7e2e2;
+}
+
+.admin-btn-inasistencia {
+  color: var(--rojo);
+  text-align: center;
+}
+
+/* Formulario de reprogramación */
+
+#reprogramar-reserva {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+#reprogramar-reserva h2 {
+  margin-bottom: 20px;
+}
+
+.admin-fecha-original {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px;
+  background-color: var(--crema);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  margin-bottom: 25px;
+}
+
+.admin-fecha-original span {
+  font-size: 13px;
+  color: var(--texto-secundario);
+}
+
+.admin-fecha-original strong {
+  font-size: 16px;
+  color: var(--marron-oscuro);
+}
+
+.admin-aviso-reprogramacion {
+  background-color: #f5eddb;
+  border-left: 3px solid #b58b42;
+  border-radius: 5px;
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #80612d;
+}
+
+#reprogramar-mensaje {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+#reprogramar-mensaje:empty {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  #reprogramar-reserva {
+    padding: 16px;
+  }
+}
+
+/* Formulario de cancelación */
+
+#cancelar-reserva {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+#cancelar-reserva h2 {
+  margin-bottom: 20px;
+}
+
+.admin-aviso-cancelacion {
+  background-color: #fbeaea;
+  border-left: 3px solid #b33a3a;
+  border-radius: 5px;
+  padding: 15px;
+  color: #963333;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.admin-aviso-cancelacion strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.admin-confirmacion-cancelacion {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+
+.admin-confirmacion-cancelacion input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: #b33a3a;
+  cursor: pointer;
+}
+
+.admin-btn-rojo {
+  background-color: #b33a3a;
+}
+
+.admin-btn-rojo:hover:not(:disabled) {
+  background-color: #922d2d;
+}
+
+#cancelar-mensaje {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+#cancelar-mensaje:empty {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  #cancelar-reserva {
+    padding: 16px;
+  }
+}
+
+/* Corrección de realizaciones automáticas */
+
+#admin-corregir-realizacion {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid var(--borde);
+}
+
+.admin-aviso-realizacion-automatica {
+  background-color: #f7f3ef;
+  border-left: 3px solid #9c6644;
+  border-radius: 5px;
+  padding: 15px;
+  margin-bottom: 15px;
+  color: #7f5539;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#admin-corregir-realizacion[hidden],
+#admin-gestionar-reserva[hidden],
+#admin-volver-correccion[hidden] {
+  display: none !important;
+}
+
+/* Listado general de reservas */
+
+.admin-accesos-fechas {
+  display: flex;
+  gap: 4px;
+  margin: 20px 0;
+  padding: 4px;
+  background-color: #e6dcd2;
+  border-radius: 12px;
+}
+
+.admin-accesos-fechas button {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  background-color: transparent;
+  color: #7f5539;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.admin-accesos-fechas button:hover {
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.admin-accesos-fechas button.activo {
+  background-color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+#resumen-reservas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+#resumen-reservas[hidden] {
+  display: none !important;
+}
+
+.admin-resumen-item {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 15px 5px;
+  text-align: center;
+}
+
+.admin-resumen-item strong {
+  display: block;
+  font-size: 26px;
+  color: var(--marron-oscuro);
+  margin-bottom: 5px;
+}
+
+.admin-resumen-item span {
+  font-size: 12px;
+  color: var(--texto-secundario);
+}
+
+#listado-reservas-mensaje {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 14px;
+}
+
+#resultado-listado-reservas {
+  display: grid;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.admin-reserva-item {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 18px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-reserva-item-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.admin-reserva-item-fecha {
+  font-weight: 700;
+  color: var(--marron-oscuro);
+  font-size: 17px;
+}
+
+.admin-reserva-item h3 {
+  font-size: 19px;
+  color: var(--marron-oscuro);
+  margin-bottom: 12px;
+}
+
+.admin-reserva-item p {
+  font-size: 14px;
+  margin: 7px 0;
+  line-height: 1.5;
+}
+
+.admin-reserva-item .admin-btn {
+  margin-top: 15px;
+}
+
+.admin-reserva-confirmada {
+  background: #e4f0e5;
+  color: #387044;
+}
+
+.admin-reserva-realizada {
+  background: #e8e8e8;
+  color: #555;
+}
+
+.admin-reserva-cancelada {
+  background: #fbeaea;
+  color: #b33a3a;
+}
+
+/* Historial del cupón */
+
+.admin-historial {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid var(--borde);
+}
+
+.admin-historial h4 {
+  color: var(--marron-oscuro);
+  margin-bottom: 15px;
+}
+
+.admin-historial-contenido {
+  margin-top: 15px;
+}
+
+.admin-historial-item {
+  border-left: 2px solid #9c6644;
+  padding: 5px 0 20px 15px;
+  margin-left: 5px;
+  overflow-wrap: anywhere;
+}
+
+.admin-historial-item strong {
+  display: block;
+  color: var(--marron-oscuro);
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.admin-historial-item p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 5px 0;
+}
+
+.admin-historial-fecha {
+  font-size: 12px;
+  color: var(--texto-secundario);
+}
+
+@media (max-width: 480px) {
+  .admin-reserva-item {
+    padding: 15px;
+  }
+
+  .admin-resumen-item span {
+    font-size: 11px;
+  }
+
+  .admin-accesos-fechas {
+    gap: 5px;
+  }
+}
+
+/* Ajustes generales para dispositivos móviles */
+
+@media (max-width: 600px) {
+  .admin-contenido {
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+  }
+
+  .admin-tarjeta {
+    padding: 16px;
+    margin-top: 15px;
+  }
+
+  .admin-encabezado {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .admin-identidad {
+    min-width: 0;
+  }
+
+  .admin-formulario-fila {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .admin-formulario-fila > div {
+    min-width: 0;
+  }
+
+  .admin-tarjeta input:not([type="checkbox"]),
+  .admin-tarjeta select,
+  .admin-tarjeta textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+
+  .admin-btn {
+    min-height: 44px;
+  }
+
+  .admin-accesos-fechas button {
+    min-height: 44px;
+  }
+
+  .admin-cupon {
+    padding: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-cupon-encabezado {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #admin-cupon-beneficio {
+    font-size: 28px;
+  }
+
+  .admin-dato strong {
+    overflow-wrap: anywhere;
+  }
+
+  #registro-reserva,
+  #reprogramar-reserva,
+  #cancelar-reserva {
+    padding: 16px;
+  }
+
+  #resumen-reservas {
+    gap: 6px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .admin-resumen-item {
+    min-width: 0;
+    padding: 12px 3px;
+  }
+
+  .admin-resumen-item span {
+    font-size: 11px;
+  }
+}
