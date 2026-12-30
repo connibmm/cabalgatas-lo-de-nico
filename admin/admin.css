@@ -1107,3 +1107,148 @@ button:disabled {
     font-size: 11px;
   }
 }
+
+.seccion-cupones {
+  margin: 20px 0;
+}
+
+#panel-cupones {
+  margin-top: 16px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+
+#panel-cupones[hidden] {
+  display: none;
+}
+
+.seccion-cupones button {
+  background: #7f5539;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.seccion-cupones button:hover {
+  background: #9c6644;
+}
+
+#boton-ver-cupones {
+  width: 100%;
+  font-weight: 600;
+}
+
+#resumen-cupones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.resumen-cupon-item {
+  padding: 12px 5px;
+  background: #f7f3ef;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.resumen-cupon-item strong {
+  display: block;
+  font-size: 24px;
+  color: #7f5539;
+  margin-top: 5px;
+}
+
+#formulario-filtros-cupones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+#formulario-filtros-cupones label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+#formulario-filtros-cupones input,
+#formulario-filtros-cupones select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+}
+
+#resultado-listado-cupones {
+  display: grid;
+  gap: 12px;
+}
+
+.tarjeta-cupon-emitido {
+  padding: 16px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.tarjeta-cupon-emitido h3 {
+  color: #7f5539;
+  margin: 0 0 10px;
+}
+
+.tarjeta-cupon-emitido p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.tarjeta-cupon-emitido button {
+  margin-top: 12px;
+  width: 100%;
+}
+
+.estado-cupon-listado {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #ede0d4;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.estado-cupon-listado.disponible {
+  background: #e3f2e5;
+  color: #276738;
+}
+
+.estado-cupon-listado.reservado {
+  background: #e3edf7;
+  color: #315c85;
+}
+
+.estado-cupon-listado.cancelado,
+.estado-cupon-listado.vencido {
+  background: #f5e2e2;
+  color: #9b3838;
+}
+
+@media (max-width: 600px) {
+  #panel-cupones {
+    padding: 12px;
+  }
+
+  #formulario-filtros-cupones {
+    grid-template-columns: 1fr;
+  }
+}

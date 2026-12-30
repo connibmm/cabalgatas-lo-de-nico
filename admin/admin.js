@@ -128,6 +128,7 @@ function mostrarPanelAdmin() {
 }
 
 function mostrarPantallaLogin() {
+  limpiarListadoCupones();
   pantallaAdmin.hidden = true;
   pantallaLogin.hidden = false;
   formularioLogin.reset();
@@ -825,6 +826,10 @@ formularioReserva.addEventListener("submit", async (event) => {
     mostrarResultadoCupon(consulta.cupon);
     cargarListadoReservas();
 
+    if (!panelCupones.hidden) {
+      cargarListadoCupones();
+    }
+
     mostrarMensajeBusqueda("¡Reserva registrada correctamente!", "#387044");
 
     buscarResultado.scrollIntoView({
@@ -1062,6 +1067,10 @@ formularioReprogramar.addEventListener("submit", async (event) => {
     mostrarResultadoCupon(consulta.cupon);
     cargarListadoReservas();
 
+    if (!panelCupones.hidden) {
+      cargarListadoCupones();
+    }
+
     mostrarMensajeBusqueda("¡Reserva reprogramada correctamente!", "#387044");
 
     buscarResultado.scrollIntoView({
@@ -1279,6 +1288,10 @@ formularioCancelarReserva.addEventListener("submit", async (event) => {
 
     mostrarResultadoCupon(consulta.cupon);
     cargarListadoReservas();
+
+    if (!panelCupones.hidden) {
+      cargarListadoCupones();
+    }
 
     mostrarMensajeBusqueda(
       esInasistencia
@@ -1723,5 +1736,236 @@ function agregarHistorialCupon(cupon) {
 
   buscarResultado.querySelector(".admin-cupon").appendChild(seccion);
 }
+
+const botonVerCupones = document.getElementById("boton-ver-cupones");
+
+const panelCupones = document.getElementById("panel-cupones");
+
+const formularioFiltrosCupones = document.getElementById(
+  "formulario-filtros-cupones",
+);
+
+const resultadoListadoCupones = document.getElementById(
+  "resultado-listado-cupones",
+);
+
+const cuponesMensaje = document.getElementById("cupones-mensaje");
+
+const filtroPremioCupones = document.getElementById("cupones-premio");
+
+const estadosListadoCupones = {
+  disponible: "Disponible",
+  reservado: "Reservado",
+  utilizado: "Utilizado",
+  vencido: "Vencido",
+  cancelado: "Cancelado",
+};
+
+let cuponesEmitidos = [];
+let versionCargaCupones = 0;
+
+function mostrarListadoCupones() {
+  const premio = filtroPremioCupones.value;
+
+  const cupones = cuponesEmitidos.filter(
+    (cupon) => !premio || cupon.beneficio === premio,
+  );
+
+  resultadoListadoCupones.replaceChildren();
+
+  const resumen = document.getElementById("resumen-cupones");
+
+  resumen.replaceChildren();
+
+  const contadores = [
+    ["Total", cupones.length],
+    ["Disponibles", cupones.filter((c) => c.estado === "disponible").length],
+    ["Reservados", cupones.filter((c) => c.estado === "reservado").length],
+    ["Utilizados", cupones.filter((c) => c.estado === "utilizado").length],
+    ["Vencidos", cupones.filter((c) => c.estado === "vencido").length],
+    ["Cancelados", cupones.filter((c) => c.estado === "cancelado").length],
+  ];
+
+  contadores.forEach(([nombre, cantidad]) => {
+    const item = document.createElement("div");
+    item.className = "resumen-cupon-item";
+    item.textContent = nombre;
+
+    const numero = document.createElement("strong");
+    numero.textContent = cantidad;
+
+    item.appendChild(numero);
+    resumen.appendChild(item);
+  });
+
+  cuponesMensaje.textContent = cupones.length
+    ? `${cupones.length} cupones encontrados.`
+    : "No se encontraron cupones.";
+
+  cupones.forEach((cupon) => {
+    const tarjeta = document.createElement("article");
+    tarjeta.className = "tarjeta-cupon-emitido";
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = cupon.beneficio;
+    tarjeta.appendChild(titulo);
+
+    const estado = document.createElement("span");
+    estado.className = "estado-cupon-listado " + cupon.estado;
+
+    estado.textContent = estadosListadoCupones[cupon.estado] || cupon.estado;
+
+    tarjeta.appendChild(estado);
+
+    const datos = [
+      ["Código", cupon.codigo],
+      ["Correo", cupon.email],
+      ["Emisión", formatearFechaAdmin(cupon.fecha_emision)],
+      ["Vencimiento", formatearFechaAdmin(cupon.fecha_vencimiento)],
+    ];
+
+    datos.forEach(([nombre, valor]) => {
+      const parrafo = document.createElement("p");
+      const etiqueta = document.createElement("strong");
+
+      etiqueta.textContent = nombre + ": ";
+
+      parrafo.appendChild(etiqueta);
+      parrafo.appendChild(document.createTextNode(valor || "-"));
+
+      tarjeta.appendChild(parrafo);
+    });
+
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.textContent = "Ver cupón";
+
+    boton.addEventListener("click", () => {
+      const buscador = document.getElementById("buscar-codigo");
+
+      buscador.value = cupon.codigo;
+
+      document.getElementById("formulario-buscar-cupon").requestSubmit();
+
+      buscador.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    });
+
+    tarjeta.appendChild(boton);
+    resultadoListadoCupones.appendChild(tarjeta);
+  });
+}
+
+async function cargarListadoCupones() {
+  const version = ++versionCargaCupones;
+
+  const desde = document.getElementById("cupones-desde").value;
+
+  const hasta = document.getElementById("cupones-hasta").value;
+
+  const estado = document.getElementById("cupones-estado").value;
+
+  cuponesEmitidos = [];
+  resultadoListadoCupones.replaceChildren();
+
+  document.getElementById("resumen-cupones").replaceChildren();
+
+  if (desde && hasta && desde > hasta) {
+    cuponesMensaje.textContent = "Revisá el rango de fechas.";
+    return;
+  }
+
+  cuponesMensaje.textContent = "Cargando cupones...";
+
+  try {
+    const { data, error } = await supabase.rpc("admin_listar_cupones", {
+      p_fecha_desde: desde || null,
+      p_fecha_hasta: hasta || null,
+      p_estado: estado || null,
+    });
+
+    if (version !== versionCargaCupones) return;
+
+    if (error) throw error;
+
+    cuponesEmitidos = data || [];
+
+    const premioAnterior = filtroPremioCupones.value;
+
+    filtroPremioCupones.replaceChildren(new Option("Todos", ""));
+
+    const premios = [
+      ...new Set(cuponesEmitidos.map((cupon) => cupon.beneficio)),
+    ].sort();
+
+    premios.forEach((premio) => {
+      filtroPremioCupones.add(new Option(premio, premio));
+    });
+
+    if (premios.includes(premioAnterior)) {
+      filtroPremioCupones.value = premioAnterior;
+    }
+
+    mostrarListadoCupones();
+  } catch (error) {
+    if (version !== versionCargaCupones) return;
+
+    console.error(error);
+
+    cuponesMensaje.textContent = "No se pudieron cargar los cupones.";
+  }
+}
+
+function limpiarListadoCupones() {
+  versionCargaCupones++;
+
+  cuponesEmitidos = [];
+
+  formularioFiltrosCupones.reset();
+
+  filtroPremioCupones.replaceChildren(new Option("Todos", ""));
+
+  resultadoListadoCupones.replaceChildren();
+
+  document.getElementById("resumen-cupones").replaceChildren();
+
+  cuponesMensaje.textContent = "";
+
+  panelCupones.hidden = true;
+
+  botonVerCupones.textContent = "Ver cupones emitidos";
+
+  botonVerCupones.setAttribute("aria-expanded", "false");
+}
+
+botonVerCupones.addEventListener("click", () => {
+  panelCupones.hidden = !panelCupones.hidden;
+
+  botonVerCupones.textContent = panelCupones.hidden
+    ? "Ver cupones emitidos"
+    : "Ocultar cupones emitidos";
+
+  botonVerCupones.setAttribute("aria-expanded", String(!panelCupones.hidden));
+
+  if (!panelCupones.hidden) {
+    cargarListadoCupones();
+  }
+});
+
+formularioFiltrosCupones.addEventListener("submit", (event) => {
+  event.preventDefault();
+  cargarListadoCupones();
+});
+
+filtroPremioCupones.addEventListener("change", mostrarListadoCupones);
+
+document
+  .getElementById("limpiar-filtros-cupones")
+  .addEventListener("click", () => {
+    formularioFiltrosCupones.reset();
+    cargarListadoCupones();
+  });
 
 recuperarSesionAdmin();
